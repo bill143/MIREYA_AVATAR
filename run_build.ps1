@@ -80,7 +80,7 @@ function CloneIf($url,$dir,$recursive){
     Ok "cloned: $dir"
   }
 }
-CloneIf 'git@github.com:aigc3d/LAM.git'                      "$DevDir\LAM"           $true
+CloneIf 'https://github.com/aigc3d/LAM.git'                 "$DevDir\LAM"           $true
 CloneIf 'https://github.com/microsoft/TRELLIS'              "$DevDir\TRELLIS"       $false
 CloneIf 'https://github.com/DiffusionLight/DiffusionLight'  "$DevDir\DiffusionLight" $false
 
