@@ -4,9 +4,11 @@
 LAM/TRELLIS/DiffusionLight are CUDA-only. The AMD 840M laptop where this repo
 was authored cannot build them.
 
-Project root on the desktop: `C:\dev\Mireya_AI`
-Source photo (already committed): `C:\dev\Mireya_AI\input\source.jpg`
-Output: `C:\dev\Mireya_AI\output\`
+Project root on the desktop: wherever you clone it (e.g. `C:\dev\01_PRODUCTION\Mireya_AI`).
+`run_build.ps1` is self-locating — it uses its own folder as the root and clones
+LAM/TRELLIS/DiffusionLight as siblings next to it. Paths below are relative to that root.
+Source photo (already committed): `<root>\input\source.jpg`
+Output: `<root>\output\`
 
 ---
 

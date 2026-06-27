@@ -19,8 +19,12 @@ function Die($m){ Write-Host "ABORT: $m" -ForegroundColor Red; exit 1 }
 function Ok($m){ Write-Host "OK: $m" -ForegroundColor Green }
 function Step($m){ Write-Host "`n=== $m ===" -ForegroundColor Cyan }
 
-$Root   = 'C:\dev\Mireya_AI'
-$DevDir = 'C:\dev'
+# Self-locating: $Root = wherever this script lives (the repo checkout).
+# Dep repos clone as siblings next to the project folder.
+$Root   = $PSScriptRoot
+$DevDir = Split-Path $Root -Parent
+Write-Host "Project root: $Root"
+Write-Host "Deps dir:     $DevDir"
 
 # ---- STEP 0: GPU + CUDA gate -------------------------------------------------
 Step 'STEP 0  GPU / CUDA gate'
@@ -85,13 +89,13 @@ CloneIf 'https://github.com/microsoft/TRELLIS'              "$DevDir\TRELLIS"   
 CloneIf 'https://github.com/DiffusionLight/DiffusionLight'  "$DevDir\DiffusionLight" $false
 
 Step 'DONE — recon + clones complete'
-Write-Host @'
+Write-Host @"
 Next (manual, per real READMEs — see BUILD.md):
   conda activate mireya
-  STEP 1  C:\dev\LAM           -> follow LAM README install
-  STEP 2  run LAM on input\source.jpg  -> GATE: face recognizable?
+  STEP 1  $DevDir\LAM            -> follow LAM README install
+  STEP 2  run LAM on $Root\input\source.jpg  -> GATE: face recognizable?
   STEP 3  hero render of head
-  STEP 4  C:\dev\TRELLIS       -> image->3D body, baked garment, composite + neck seam
-  STEP 5  C:\dev\DiffusionLight -> HDRI -> Blender Cycles render -> output\
+  STEP 4  $DevDir\TRELLIS        -> image->3D body, baked garment, composite + neck seam
+  STEP 5  $DevDir\DiffusionLight -> HDRI -> Blender Cycles render -> $Root\output\
   STEP 6  fidelity report (tier + cause for anything below standard)
-'@ -ForegroundColor Cyan
+"@ -ForegroundColor Cyan
