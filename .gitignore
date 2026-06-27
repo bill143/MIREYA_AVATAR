@@ -1,0 +1,4 @@
+output/
+*.ply
+*.glb
+__pycache__/
